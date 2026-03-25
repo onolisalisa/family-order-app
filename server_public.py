@@ -21,11 +21,18 @@ STATIC_FILES = {
 
 DEFAULT_DB = {
     "menu": [
-        {"id": "m1", "name": "红烧肉", "category": "热菜", "price": 48, "desc": "肥瘦相间，咸甜下饭", "available": True},
-        {"id": "m2", "name": "番茄炒蛋", "category": "热菜", "price": 22, "desc": "家常经典", "available": True},
-        {"id": "m3", "name": "蒜蓉西兰花", "category": "素菜", "price": 18, "desc": "清爽少油", "available": True},
-        {"id": "m4", "name": "紫菜蛋花汤", "category": "汤类", "price": 16, "desc": "暖胃清淡", "available": True},
-        {"id": "m5", "name": "可乐", "category": "饮品", "price": 8, "desc": "冰镇", "available": True},
+        {"id": "m1", "name": "白切鸡", "category": "热菜", "price": 58, "desc": "皮爽肉嫩，蘸姜葱汁", "available": True},
+        {"id": "m2", "name": "清蒸鲈鱼", "category": "热菜", "price": 68, "desc": "鲜嫩少油", "available": True},
+        {"id": "m3", "name": "豉汁蒸排骨", "category": "热菜", "price": 42, "desc": "豉香浓郁，嫩滑下饭", "available": True},
+        {"id": "m4", "name": "叉烧", "category": "热菜", "price": 46, "desc": "广式蜜汁，焦香软嫩", "available": True},
+        {"id": "m5", "name": "咕噜肉", "category": "热菜", "price": 40, "desc": "酸甜开胃，孩子爱吃", "available": True},
+        {"id": "m6", "name": "蒜蓉菜心", "category": "素菜", "price": 18, "desc": "脆嫩清甜", "available": True},
+        {"id": "m7", "name": "上汤娃娃菜", "category": "素菜", "price": 22, "desc": "清甜鲜香", "available": True},
+        {"id": "m8", "name": "广东腊味煲仔饭", "category": "主食", "price": 32, "desc": "锅巴焦香", "available": True},
+        {"id": "m9", "name": "老火玉米胡萝卜排骨汤", "category": "汤类", "price": 30, "desc": "家常老火靓汤", "available": True},
+        {"id": "m10", "name": "紫菜蛋花汤", "category": "汤类", "price": 16, "desc": "暖胃清淡", "available": True},
+        {"id": "m11", "name": "冻柠茶", "category": "饮品", "price": 10, "desc": "广式茶餐厅风味", "available": True},
+        {"id": "m12", "name": "可乐", "category": "饮品", "price": 8, "desc": "冰镇", "available": True},
     ],
     "orders": [],
     "fridge": [],

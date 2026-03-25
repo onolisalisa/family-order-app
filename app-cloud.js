@@ -13,65 +13,19 @@ const STORAGE_KEYS = {
 const COMMON_MENU_LIBRARY = [
   {
     id: "m1",
-    name: "红烧肉",
+    name: "白切鸡",
     category: "热菜",
-    price: 48,
-    desc: "肥瘦相间，咸甜下饭",
+    price: 58,
+    desc: "皮爽肉嫩，蘸姜葱汁",
     available: true,
     ingredients: [
-      { name: "五花肉", qty: 500, unit: "克" },
-      { name: "冰糖", qty: 20, unit: "克" },
-      { name: "生抽", qty: 30, unit: "毫升" }
+      { name: "三黄鸡", qty: 1, unit: "只" },
+      { name: "姜", qty: 30, unit: "克" },
+      { name: "小葱", qty: 40, unit: "克" }
     ]
   },
   {
     id: "m2",
-    name: "番茄炒蛋",
-    category: "热菜",
-    price: 22,
-    desc: "家常经典",
-    available: true,
-    ingredients: [
-      { name: "番茄", qty: 2, unit: "个" },
-      { name: "鸡蛋", qty: 3, unit: "个" },
-      { name: "小葱", qty: 1, unit: "把" }
-    ]
-  },
-  {
-    id: "m3",
-    name: "蒜蓉西兰花",
-    category: "素菜",
-    price: 18,
-    desc: "清爽少油",
-    available: true,
-    ingredients: [
-      { name: "西兰花", qty: 1, unit: "颗" },
-      { name: "大蒜", qty: 4, unit: "瓣" }
-    ]
-  },
-  {
-    id: "m4",
-    name: "紫菜蛋花汤",
-    category: "汤类",
-    price: 16,
-    desc: "暖胃清淡",
-    available: true,
-    ingredients: [
-      { name: "紫菜", qty: 1, unit: "包" },
-      { name: "鸡蛋", qty: 1, unit: "个" }
-    ]
-  },
-  {
-    id: "m5",
-    name: "可乐",
-    category: "饮品",
-    price: 8,
-    desc: "冰镇",
-    available: true,
-    ingredients: [{ name: "可乐", qty: 1, unit: "听" }]
-  },
-  {
-    id: "m6",
     name: "清蒸鲈鱼",
     category: "热菜",
     price: 68,
@@ -84,81 +38,128 @@ const COMMON_MENU_LIBRARY = [
     ]
   },
   {
-    id: "m7",
-    name: "宫保鸡丁",
+    id: "m3",
+    name: "豉汁蒸排骨",
     category: "热菜",
-    price: 36,
-    desc: "下饭微辣",
+    price: 42,
+    desc: "豉香浓郁，嫩滑下饭",
     available: true,
     ingredients: [
-      { name: "鸡胸肉", qty: 300, unit: "克" },
-      { name: "花生米", qty: 80, unit: "克" },
-      { name: "黄瓜", qty: 1, unit: "根" }
+      { name: "排骨", qty: 450, unit: "克" },
+      { name: "豆豉", qty: 25, unit: "克" },
+      { name: "蒜末", qty: 20, unit: "克" }
+    ]
+  },
+  {
+    id: "m4",
+    name: "叉烧",
+    category: "热菜",
+    price: 46,
+    desc: "广式蜜汁，焦香软嫩",
+    available: true,
+    ingredients: [
+      { name: "梅头肉", qty: 500, unit: "克" },
+      { name: "叉烧酱", qty: 45, unit: "克" },
+      { name: "蜂蜜", qty: 20, unit: "克" }
+    ]
+  },
+  {
+    id: "m5",
+    name: "咕噜肉",
+    category: "热菜",
+    price: 40,
+    desc: "酸甜开胃，孩子爱吃",
+    available: true,
+    ingredients: [
+      { name: "里脊肉", qty: 400, unit: "克" },
+      { name: "菠萝", qty: 150, unit: "克" },
+      { name: "彩椒", qty: 1, unit: "个" }
+    ]
+  },
+  {
+    id: "m6",
+    name: "蒜蓉菜心",
+    category: "素菜",
+    price: 18,
+    desc: "脆嫩清甜",
+    available: true,
+    ingredients: [
+      { name: "菜心", qty: 450, unit: "克" },
+      { name: "蒜末", qty: 20, unit: "克" }
+    ]
+  },
+  {
+    id: "m7",
+    name: "上汤娃娃菜",
+    category: "素菜",
+    price: 22,
+    desc: "清甜鲜香",
+    available: true,
+    ingredients: [
+      { name: "娃娃菜", qty: 2, unit: "颗" },
+      { name: "皮蛋", qty: 1, unit: "个" },
+      { name: "咸蛋", qty: 1, unit: "个" }
     ]
   },
   {
     id: "m8",
-    name: "土豆丝",
-    category: "素菜",
-    price: 16,
-    desc: "酸辣爽口",
+    name: "广东腊味煲仔饭",
+    category: "热菜",
+    price: 32,
+    desc: "锅巴焦香",
     available: true,
     ingredients: [
-      { name: "土豆", qty: 2, unit: "个" },
-      { name: "青椒", qty: 1, unit: "个" },
-      { name: "白醋", qty: 15, unit: "毫升" }
+      { name: "丝苗米", qty: 180, unit: "克" },
+      { name: "广式腊肠", qty: 1, unit: "根" },
+      { name: "广式腊肉", qty: 80, unit: "克" }
     ]
   },
   {
     id: "m9",
-    name: "冬瓜排骨汤",
+    name: "老火玉米胡萝卜排骨汤",
     category: "汤类",
-    price: 32,
-    desc: "清淡鲜甜",
+    price: 30,
+    desc: "家常老火靓汤",
     available: true,
     ingredients: [
-      { name: "排骨", qty: 500, unit: "克" },
-      { name: "冬瓜", qty: 400, unit: "克" },
-      { name: "姜片", qty: 15, unit: "克" }
+      { name: "排骨", qty: 400, unit: "克" },
+      { name: "玉米", qty: 1, unit: "根" },
+      { name: "胡萝卜", qty: 1, unit: "根" }
     ]
   },
   {
     id: "m10",
-    name: "炒青菜",
-    category: "素菜",
-    price: 14,
-    desc: "清爽家常",
+    name: "紫菜蛋花汤",
+    category: "汤类",
+    price: 16,
+    desc: "暖胃清淡",
     available: true,
     ingredients: [
-      { name: "青菜", qty: 300, unit: "克" },
-      { name: "大蒜", qty: 3, unit: "瓣" }
+      { name: "紫菜", qty: 1, unit: "包" },
+      { name: "鸡蛋", qty: 1, unit: "个" }
     ]
   },
   {
     id: "m11",
-    name: "糖醋里脊",
-    category: "热菜",
-    price: 42,
-    desc: "酸甜开胃",
+    name: "冻柠茶",
+    category: "饮品",
+    price: 10,
+    desc: "广式茶餐厅风味",
     available: true,
     ingredients: [
-      { name: "里脊肉", qty: 350, unit: "克" },
-      { name: "番茄酱", qty: 40, unit: "克" },
-      { name: "白糖", qty: 20, unit: "克" }
+      { name: "红茶", qty: 1, unit: "包" },
+      { name: "柠檬", qty: 1, unit: "个" },
+      { name: "冰块", qty: 8, unit: "块" }
     ]
   },
   {
     id: "m12",
-    name: "酸辣土豆丝",
-    category: "素菜",
-    price: 16,
-    desc: "脆爽开胃",
+    name: "可乐",
+    category: "饮品",
+    price: 8,
+    desc: "冰镇",
     available: true,
-    ingredients: [
-      { name: "土豆", qty: 2, unit: "个" },
-      { name: "干辣椒", qty: 6, unit: "个" },
-      { name: "白醋", qty: 15, unit: "毫升" }
-    ]
+    ingredients: [{ name: "可乐", qty: 1, unit: "听" }]
   }
 ];
 
