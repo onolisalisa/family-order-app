@@ -19,7 +19,7 @@
     <header class="app-header">
       <div>
         <h1>家用点菜系统</h1>
-        <p>家人下单 · 厨师接单 · 管理员管菜谱</p>
+        <p>家人下单 · 自动生成备料清单 · 管理员管理菜谱和冰箱库存</p>
       </div>
       <div class="header-tools">
         <div class="sync-status" id="sync-status">数据模式：初始化中...</div>
@@ -29,7 +29,7 @@
 
     <nav class="tabs" aria-label="角色切换">
       <button class="tab-btn active" data-tab="family">家人点菜</button>
-      <button class="tab-btn" data-tab="chef">厨师收单</button>
+      <button class="tab-btn" data-tab="chef">厨师备料</button>
       <button class="tab-btn" data-tab="admin">管理员</button>
     </nav>
 
@@ -80,14 +80,35 @@
     <template id="chef-template">
       <article class="card">
         <div class="card-head">
-          <h2>厨师订单看板</h2>
+          <h2>备料与采购看板</h2>
           <div class="item-actions">
             <button id="refresh-chef" class="btn ghost">刷新</button>
             <button id="logout-chef" class="btn danger">退出登录</button>
           </div>
         </div>
         <div class="chef-stats" id="chef-stats"></div>
-        <div id="chef-order-list" class="order-list"></div>
+        <div class="panel-grid chef-layout">
+          <section class="card soft-card">
+            <h3>菜品需求汇总</h3>
+            <div id="chef-dish-summary" class="menu-list"></div>
+          </section>
+          <section class="card soft-card">
+            <h3>冰箱现有</h3>
+            <div id="chef-fridge-summary" class="menu-list"></div>
+          </section>
+          <section class="card soft-card wide-card">
+            <div class="card-head compact-head">
+              <h3>备料清单</h3>
+              <span class="item-meta">系统按未处理订单自动汇总</span>
+            </div>
+            <div id="chef-missing-recipes" class="notice-list"></div>
+            <div id="chef-prep-list" class="menu-list"></div>
+          </section>
+          <section class="card soft-card wide-card">
+            <h3>订单列表</h3>
+            <div id="chef-order-list" class="order-list"></div>
+          </section>
+        </div>
       </article>
     </template>
 
@@ -125,6 +146,14 @@
               简介
               <input id="menu-desc" type="text" maxlength="60" placeholder="例如：微辣、家常口味" />
             </label>
+            <label>
+              备料组成
+              <textarea
+                id="menu-ingredients"
+                rows="6"
+                placeholder="每行一个食材，例如：&#10;五花肉 500 克&#10;冰糖 20 克&#10;生抽 30 毫升"
+              ></textarea>
+            </label>
             <div class="form-actions">
               <button type="submit" class="btn primary">保存</button>
               <button type="button" id="menu-reset" class="btn ghost">重置</button>
@@ -135,6 +164,50 @@
         <article class="card">
           <h2>菜单管理</h2>
           <div id="admin-menu-list" class="menu-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head compact-head">
+            <h2 id="fridge-form-title">新增冰箱库存</h2>
+            <span class="item-meta">录入现有食材后，系统会自动算出还差多少</span>
+          </div>
+          <form id="fridge-form">
+            <input type="hidden" id="fridge-id" />
+            <div class="field-row">
+              <label>
+                食材名
+                <input id="fridge-name" type="text" required maxlength="30" placeholder="例如：五花肉" />
+              </label>
+              <label>
+                单位
+                <input id="fridge-unit" type="text" required maxlength="10" placeholder="例如：克、个、瓶" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label>
+                库存数量
+                <input id="fridge-qty" type="number" required min="0" step="0.1" />
+              </label>
+              <label>
+                备注
+                <input id="fridge-note" type="text" maxlength="40" placeholder="例如：冷冻层、周末买的" />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">保存库存</button>
+              <button type="button" id="fridge-reset" class="btn ghost">重置</button>
+            </div>
+          </form>
+          <div id="fridge-list" class="menu-list section-gap"></div>
+        </article>
+
+        <article class="card wide-card">
+          <div class="card-head compact-head">
+            <h2>采购与补货建议</h2>
+            <span class="item-meta">管理员也可直接查看待采购食材</span>
+          </div>
+          <div id="admin-missing-recipes" class="notice-list"></div>
+          <div id="admin-procurement-list" class="menu-list"></div>
         </article>
       </div>
     </template>

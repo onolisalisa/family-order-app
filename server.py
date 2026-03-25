@@ -19,6 +19,7 @@ DEFAULT_DB = {
         {"id": "m5", "name": "可乐", "category": "饮品", "price": 8, "desc": "冰镇", "available": True},
     ],
     "orders": [],
+    "fridge": [],
     "updatedAt": int(time.time() * 1000),
 }
 
@@ -41,6 +42,7 @@ def load_db():
 
     data.setdefault("menu", DEFAULT_DB["menu"])
     data.setdefault("orders", [])
+    data.setdefault("fridge", [])
     data.setdefault("updatedAt", int(time.time() * 1000))
     return data
 
@@ -114,14 +116,20 @@ class Handler(SimpleHTTPRequestHandler):
 
         menu = body.get("menu")
         orders = body.get("orders")
+        fridge = body.get("fridge")
         if not isinstance(menu, list) or not isinstance(orders, list):
             self._send_json(400, {"error": "menu/orders must be arrays"})
+            return
+
+        if fridge is not None and not isinstance(fridge, list):
+            self._send_json(400, {"error": "fridge must be an array"})
             return
 
         with LOCK:
             data = load_db()
             data["menu"] = menu
             data["orders"] = orders
+            data["fridge"] = fridge if fridge is not None else data.get("fridge", [])
             data["updatedAt"] = int(time.time() * 1000)
             save_db(data)
 

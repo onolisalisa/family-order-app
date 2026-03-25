@@ -2,25 +2,187 @@ import { firebaseConfig } from "./firebase-config.js";
 import { publicApiConfig } from "./public-api-config.js";
 
 const STORAGE_KEYS = {
-  menu: "family-order-menu-v2",
-  orders: "family-order-orders-v2",
-  auth: "family-order-auth-v2",
+  menu: "family-order-menu-v3",
+  orders: "family-order-orders-v3",
+  fridge: "family-order-fridge-v1",
+  auth: "family-order-auth-v3",
   cloudConfig: "family-order-cloud-config-v1",
   publicApiConfig: "family-order-public-api-config-v1"
 };
 
-const defaultMenu = [
-  { id: "m1", name: "红烧肉", category: "热菜", price: 48, desc: "肥瘦相间，咸甜下饭", available: true },
-  { id: "m2", name: "番茄炒蛋", category: "热菜", price: 22, desc: "家常经典", available: true },
-  { id: "m3", name: "蒜蓉西兰花", category: "素菜", price: 18, desc: "清爽少油", available: true },
-  { id: "m4", name: "紫菜蛋花汤", category: "汤类", price: 16, desc: "暖胃清淡", available: true },
-  { id: "m5", name: "可乐", category: "饮品", price: 8, desc: "冰镇", available: true }
+const COMMON_MENU_LIBRARY = [
+  {
+    id: "m1",
+    name: "红烧肉",
+    category: "热菜",
+    price: 48,
+    desc: "肥瘦相间，咸甜下饭",
+    available: true,
+    ingredients: [
+      { name: "五花肉", qty: 500, unit: "克" },
+      { name: "冰糖", qty: 20, unit: "克" },
+      { name: "生抽", qty: 30, unit: "毫升" }
+    ]
+  },
+  {
+    id: "m2",
+    name: "番茄炒蛋",
+    category: "热菜",
+    price: 22,
+    desc: "家常经典",
+    available: true,
+    ingredients: [
+      { name: "番茄", qty: 2, unit: "个" },
+      { name: "鸡蛋", qty: 3, unit: "个" },
+      { name: "小葱", qty: 1, unit: "把" }
+    ]
+  },
+  {
+    id: "m3",
+    name: "蒜蓉西兰花",
+    category: "素菜",
+    price: 18,
+    desc: "清爽少油",
+    available: true,
+    ingredients: [
+      { name: "西兰花", qty: 1, unit: "颗" },
+      { name: "大蒜", qty: 4, unit: "瓣" }
+    ]
+  },
+  {
+    id: "m4",
+    name: "紫菜蛋花汤",
+    category: "汤类",
+    price: 16,
+    desc: "暖胃清淡",
+    available: true,
+    ingredients: [
+      { name: "紫菜", qty: 1, unit: "包" },
+      { name: "鸡蛋", qty: 1, unit: "个" }
+    ]
+  },
+  {
+    id: "m5",
+    name: "可乐",
+    category: "饮品",
+    price: 8,
+    desc: "冰镇",
+    available: true,
+    ingredients: [{ name: "可乐", qty: 1, unit: "听" }]
+  },
+  {
+    id: "m6",
+    name: "清蒸鲈鱼",
+    category: "热菜",
+    price: 68,
+    desc: "鲜嫩少油",
+    available: true,
+    ingredients: [
+      { name: "鲈鱼", qty: 1, unit: "条" },
+      { name: "姜丝", qty: 20, unit: "克" },
+      { name: "蒸鱼豉油", qty: 25, unit: "毫升" }
+    ]
+  },
+  {
+    id: "m7",
+    name: "宫保鸡丁",
+    category: "热菜",
+    price: 36,
+    desc: "下饭微辣",
+    available: true,
+    ingredients: [
+      { name: "鸡胸肉", qty: 300, unit: "克" },
+      { name: "花生米", qty: 80, unit: "克" },
+      { name: "黄瓜", qty: 1, unit: "根" }
+    ]
+  },
+  {
+    id: "m8",
+    name: "土豆丝",
+    category: "素菜",
+    price: 16,
+    desc: "酸辣爽口",
+    available: true,
+    ingredients: [
+      { name: "土豆", qty: 2, unit: "个" },
+      { name: "青椒", qty: 1, unit: "个" },
+      { name: "白醋", qty: 15, unit: "毫升" }
+    ]
+  },
+  {
+    id: "m9",
+    name: "冬瓜排骨汤",
+    category: "汤类",
+    price: 32,
+    desc: "清淡鲜甜",
+    available: true,
+    ingredients: [
+      { name: "排骨", qty: 500, unit: "克" },
+      { name: "冬瓜", qty: 400, unit: "克" },
+      { name: "姜片", qty: 15, unit: "克" }
+    ]
+  },
+  {
+    id: "m10",
+    name: "炒青菜",
+    category: "素菜",
+    price: 14,
+    desc: "清爽家常",
+    available: true,
+    ingredients: [
+      { name: "青菜", qty: 300, unit: "克" },
+      { name: "大蒜", qty: 3, unit: "瓣" }
+    ]
+  },
+  {
+    id: "m11",
+    name: "糖醋里脊",
+    category: "热菜",
+    price: 42,
+    desc: "酸甜开胃",
+    available: true,
+    ingredients: [
+      { name: "里脊肉", qty: 350, unit: "克" },
+      { name: "番茄酱", qty: 40, unit: "克" },
+      { name: "白糖", qty: 20, unit: "克" }
+    ]
+  },
+  {
+    id: "m12",
+    name: "酸辣土豆丝",
+    category: "素菜",
+    price: 16,
+    desc: "脆爽开胃",
+    available: true,
+    ingredients: [
+      { name: "土豆", qty: 2, unit: "个" },
+      { name: "干辣椒", qty: 6, unit: "个" },
+      { name: "白醋", qty: 15, unit: "毫升" }
+    ]
+  }
 ];
+
+const defaultMenu = COMMON_MENU_LIBRARY;
+
+const defaultFridge = [
+  { id: "f1", name: "五花肉", qty: 300, unit: "克", note: "冷冻层" },
+  { id: "f2", name: "鸡蛋", qty: 8, unit: "个", note: "冷藏层" },
+  { id: "f3", name: "番茄", qty: 3, unit: "个", note: "蔬菜盒" },
+  { id: "f4", name: "可乐", qty: 6, unit: "听", note: "饮料区" }
+];
+
+const DEFAULT_RECIPE_MAP = new Map(
+  defaultMenu.flatMap((item) => [
+    [item.id, item.ingredients.map((ingredient) => ({ ...ingredient }))],
+    [item.name, item.ingredients.map((ingredient) => ({ ...ingredient }))]
+  ])
+);
 
 const state = {
   activeTab: "family",
-  menu: loadData(STORAGE_KEYS.menu, defaultMenu),
-  orders: loadData(STORAGE_KEYS.orders, []),
+  menu: normalizeMenu(loadData(STORAGE_KEYS.menu, defaultMenu)),
+  orders: normalizeOrders(loadData(STORAGE_KEYS.orders, [])),
+  fridge: normalizeFridge(loadData(STORAGE_KEYS.fridge, defaultFridge)),
   cart: [],
   auth: loadData(STORAGE_KEYS.auth, {
     chefLoggedIn: false,
@@ -67,9 +229,134 @@ function loadData(key, fallback) {
   }
 }
 
+function normalizeIngredient(raw, fallbackUnit = "份") {
+  if (!raw || typeof raw !== "object") {
+    return null;
+  }
+
+  const name = String(raw.name || "").trim();
+  const qty = Number(raw.qty);
+  const unit = String(raw.unit || fallbackUnit).trim() || fallbackUnit;
+
+  if (!name || !Number.isFinite(qty) || qty <= 0) {
+    return null;
+  }
+
+  return { name, qty, unit };
+}
+
+function cloneRecipeFor(item) {
+  const defaultRecipe = DEFAULT_RECIPE_MAP.get(item.id) || DEFAULT_RECIPE_MAP.get(item.name);
+  return defaultRecipe ? defaultRecipe.map((ingredient) => ({ ...ingredient })) : [];
+}
+
+function normalizeMenuItem(item, index) {
+  const normalized = {
+    id: String(item?.id || `m${Date.now()}${index}`),
+    name: String(item?.name || "未命名菜品").trim(),
+    category: String(item?.category || "未分类").trim(),
+    price: Math.max(1, Number(item?.price) || 1),
+    desc: String(item?.desc || "").trim(),
+    available: Boolean(item?.available)
+  };
+
+  const ingredients = Array.isArray(item?.ingredients)
+    ? item.ingredients.map((ingredient) => normalizeIngredient(ingredient)).filter(Boolean)
+    : [];
+  normalized.ingredients = ingredients.length ? ingredients : cloneRecipeFor(normalized);
+  return normalized;
+}
+
+function normalizeMenu(menu) {
+  if (!Array.isArray(menu)) {
+    return defaultMenu.map((item, index) => normalizeMenuItem(item, index));
+  }
+  return menu.map((item, index) => normalizeMenuItem(item, index));
+}
+
+function mergeCommonMenuTemplates(menu) {
+  const byName = new Map(menu.map((item) => [item.name, item]));
+  let changed = false;
+
+  COMMON_MENU_LIBRARY.forEach((template, index) => {
+    const existing = byName.get(template.name);
+    if (!existing) {
+      menu.push(normalizeMenuItem(template, menu.length + index));
+      changed = true;
+      return;
+    }
+
+    if (!Array.isArray(existing.ingredients) || existing.ingredients.length === 0) {
+      existing.ingredients = template.ingredients.map((ingredient) => ({ ...ingredient }));
+      changed = true;
+    }
+  });
+
+  return changed;
+}
+
+function normalizeOrder(order, index) {
+  const items = Array.isArray(order?.items)
+    ? order.items
+        .map((item) => {
+          const name = String(item?.name || "").trim();
+          const qty = Math.max(1, Number(item?.qty) || 1);
+          const price = Math.max(0, Number(item?.price) || 0);
+          return {
+            menuId: String(item?.menuId || ""),
+            name,
+            price,
+            qty,
+            subtotal: Math.max(0, Number(item?.subtotal) || price * qty)
+          };
+        })
+        .filter((item) => item.name)
+    : [];
+
+  return {
+    id: String(order?.id || `o${Date.now()}${index}`),
+    user: String(order?.user || "家人").trim() || "家人",
+    table: String(order?.table || "家里").trim() || "家里",
+    note: String(order?.note || "").trim(),
+    items,
+    total: Math.max(0, Number(order?.total) || items.reduce((sum, item) => sum + item.subtotal, 0)),
+    status: order?.status === "done" ? "done" : "pending",
+    createdAt: Number(order?.createdAt) || Date.now()
+  };
+}
+
+function normalizeOrders(orders) {
+  if (!Array.isArray(orders)) {
+    return [];
+  }
+  return orders.map((order, index) => normalizeOrder(order, index));
+}
+
+function normalizeFridgeItem(item, index) {
+  const name = String(item?.name || "").trim();
+  const unit = String(item?.unit || "份").trim() || "份";
+  const qty = Math.max(0, Number(item?.qty) || 0);
+
+  return {
+    id: String(item?.id || `f${Date.now()}${index}`),
+    name,
+    unit,
+    qty,
+    note: String(item?.note || "").trim()
+  };
+}
+
+function normalizeFridge(fridge) {
+  if (!Array.isArray(fridge)) {
+    return defaultFridge.map((item, index) => normalizeFridgeItem(item, index));
+  }
+  return fridge.map((item, index) => normalizeFridgeItem(item, index)).filter((item) => item.name);
+}
+
 function saveLocal() {
-  localStorage.setItem(STORAGE_KEYS.menu, JSON.stringify(state.menu));
-  localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(state.orders));
+  localStorage.setItem(STORAGE_KEYS.menu, JSON.stringify(normalizeMenu(state.menu)));
+  localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(normalizeOrders(state.orders)));
+  localStorage.setItem(STORAGE_KEYS.fridge, JSON.stringify(normalizeFridge(state.fridge)));
   localStorage.setItem(STORAGE_KEYS.auth, JSON.stringify(state.auth));
 }
 
@@ -99,13 +386,8 @@ function savePublicApiConfig(config) {
 
 function isCloudConfigReady(config) {
   if (!config) return false;
-  const required = [
-    config.apiKey,
-    config.authDomain,
-    config.projectId,
-    config.appId
-  ];
-  return required.every((v) => typeof v === "string" && v.trim().length > 0);
+  const required = [config.apiKey, config.authDomain, config.projectId, config.appId];
+  return required.every((value) => typeof value === "string" && value.trim().length > 0);
 }
 
 function setSyncStatus(text) {
@@ -136,23 +418,15 @@ function resolvePublicApiBaseUrl(config = getEffectivePublicApiConfig()) {
   if (fromConfig) {
     return fromConfig;
   }
-
   if (location.protocol.startsWith("http")) {
     return normalizeBaseUrl(location.origin);
   }
-
   return "";
-}
-
-function isPublicApiConfigReady(config) {
-  return Boolean(resolvePublicApiBaseUrl(config));
 }
 
 function buildPublicApiHeaders() {
   const config = getEffectivePublicApiConfig();
-  const headers = {
-    "Content-Type": "application/json"
-  };
+  const headers = { "Content-Type": "application/json" };
   if (config?.token) {
     headers.Authorization = `Bearer ${config.token}`;
   }
@@ -205,10 +479,7 @@ function bindSyncStatusAction() {
 }
 
 function parseFirebaseConfigInput(raw) {
-  const normalized = raw
-    .replace(/const\s+firebaseConfig\s*=\s*/g, "")
-    .replace(/;\s*$/g, "")
-    .trim();
+  const normalized = raw.replace(/const\s+firebaseConfig\s*=\s*/g, "").replace(/;\s*$/g, "").trim();
 
   try {
     return JSON.parse(normalized);
@@ -226,6 +497,9 @@ function parseFirebaseConfigInput(raw) {
 }
 
 async function persistData() {
+  state.menu = normalizeMenu(state.menu);
+  state.orders = normalizeOrders(state.orders);
+  state.fridge = normalizeFridge(state.fridge);
   saveLocal();
 
   if (state.publicApi.ready) {
@@ -246,6 +520,7 @@ async function persistData() {
       {
         menu: state.menu,
         orders: state.orders,
+        fridge: state.fridge,
         updatedAt: state.cloud.serverTimestamp()
       },
       { merge: true }
@@ -263,9 +538,7 @@ async function detectPublicApi(config) {
   }
 
   try {
-    const response = await fetch(`${base}/api/health`, {
-      cache: "no-store"
-    });
+    const response = await fetch(`${base}/api/health`, { cache: "no-store" });
     return response.ok;
   } catch {
     return false;
@@ -273,8 +546,7 @@ async function detectPublicApi(config) {
 }
 
 async function pullPublicApiState() {
-  if (!state.publicApi.ready) return;
-  if (state.publicApi.syncing) return;
+  if (!state.publicApi.ready || state.publicApi.syncing) return;
 
   const config = getEffectivePublicApiConfig();
   const base = resolvePublicApiBaseUrl(config);
@@ -292,13 +564,13 @@ async function pullPublicApiState() {
 
     const data = await response.json();
     if (!Array.isArray(data.menu) || !Array.isArray(data.orders)) return;
-
     if (typeof data.updatedAt === "number" && data.updatedAt <= state.publicApi.updatedAt) {
       return;
     }
 
-    state.menu = data.menu;
-    state.orders = data.orders;
+    state.menu = normalizeMenu(data.menu);
+    state.orders = normalizeOrders(data.orders);
+    state.fridge = normalizeFridge(data.fridge || []);
     state.publicApi.updatedAt = typeof data.updatedAt === "number" ? data.updatedAt : Date.now();
     saveLocal();
     renderActiveTab();
@@ -324,7 +596,8 @@ async function pushPublicApiState() {
       headers: buildPublicApiHeaders(),
       body: JSON.stringify({
         menu: state.menu,
-        orders: state.orders
+        orders: state.orders,
+        fridge: state.fridge
       })
     });
 
@@ -374,22 +647,22 @@ async function detectLanApi() {
 }
 
 async function pullLanState() {
-  if (!state.lan.ready) return;
-  if (state.lan.syncing) return;
+  if (!state.lan.ready || state.lan.syncing) return;
 
   state.lan.syncing = true;
   try {
     const response = await fetch("/api/state", { cache: "no-store" });
     if (!response.ok) return;
+
     const data = await response.json();
     if (!Array.isArray(data.menu) || !Array.isArray(data.orders)) return;
-
     if (typeof data.updatedAt === "number" && data.updatedAt <= state.lan.updatedAt) {
       return;
     }
 
-    state.menu = data.menu;
-    state.orders = data.orders;
+    state.menu = normalizeMenu(data.menu);
+    state.orders = normalizeOrders(data.orders);
+    state.fridge = normalizeFridge(data.fridge || []);
     state.lan.updatedAt = typeof data.updatedAt === "number" ? data.updatedAt : Date.now();
     saveLocal();
     renderActiveTab();
@@ -406,12 +679,11 @@ async function pushLanState() {
   try {
     const response = await fetch("/api/state", {
       method: "PUT",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         menu: state.menu,
-        orders: state.orders
+        orders: state.orders,
+        fridge: state.fridge
       })
     });
 
@@ -444,17 +716,246 @@ async function initLan() {
   }, 2000);
 }
 
+function trimNumber(value) {
+  const number = Number(value) || 0;
+  if (Number.isInteger(number)) {
+    return String(number);
+  }
+  return number.toFixed(1).replace(/\.0$/, "");
+}
+
+function formatQty(value, unit = "") {
+  return `${trimNumber(value)}${unit}`;
+}
+
 function yuan(value) {
   return `¥${Number(value).toFixed(0)}`;
 }
 
 function byStatus(a, b) {
-  const score = { pending: 1, cooking: 2, done: 3 };
+  const score = { pending: 1, done: 2 };
   return score[a.status] - score[b.status] || b.createdAt - a.createdAt;
 }
 
 function getAvailableMenu() {
   return state.menu.filter((item) => item.available);
+}
+
+function getActiveOrders() {
+  return state.orders.filter((order) => order.status !== "done");
+}
+
+function buildIngredientKey(name, unit) {
+  return `${String(name).trim().toLowerCase()}::${String(unit).trim()}`;
+}
+
+function buildDishDemand() {
+  const dishMap = new Map();
+
+  getActiveOrders().forEach((order) => {
+    order.items.forEach((item) => {
+      const key = item.menuId || item.name;
+      const existing = dishMap.get(key) || { name: item.name, qty: 0 };
+      existing.qty += item.qty;
+      dishMap.set(key, existing);
+    });
+  });
+
+  return [...dishMap.values()].sort((a, b) => b.qty - a.qty || a.name.localeCompare(b.name, "zh-CN"));
+}
+
+function buildPrepSummary() {
+  const menuById = new Map(state.menu.map((item) => [item.id, item]));
+  const stockMap = new Map();
+  const requiredMap = new Map();
+  const missingRecipes = new Set();
+
+  state.fridge.forEach((item) => {
+    const key = buildIngredientKey(item.name, item.unit);
+    const existing = stockMap.get(key) || { name: item.name, unit: item.unit, qty: 0 };
+    existing.qty += item.qty;
+    stockMap.set(key, existing);
+  });
+
+  getActiveOrders().forEach((order) => {
+    order.items.forEach((orderedItem) => {
+      const menuItem = menuById.get(orderedItem.menuId) || state.menu.find((item) => item.name === orderedItem.name);
+      const ingredients = Array.isArray(menuItem?.ingredients) ? menuItem.ingredients : [];
+
+      if (!ingredients.length) {
+        missingRecipes.add(orderedItem.name);
+        return;
+      }
+
+      ingredients.forEach((ingredient) => {
+        const key = buildIngredientKey(ingredient.name, ingredient.unit);
+        const existing = requiredMap.get(key) || {
+          name: ingredient.name,
+          unit: ingredient.unit,
+          qty: 0,
+          dishes: new Set()
+        };
+
+        existing.qty += ingredient.qty * orderedItem.qty;
+        existing.dishes.add(orderedItem.name);
+        requiredMap.set(key, existing);
+      });
+    });
+  });
+
+  const rows = [...requiredMap.values()]
+    .map((item) => {
+      const stock = stockMap.get(buildIngredientKey(item.name, item.unit))?.qty || 0;
+      const shortage = Math.max(item.qty - stock, 0);
+      return {
+        name: item.name,
+        unit: item.unit,
+        requiredQty: item.qty,
+        stockQty: stock,
+        shortageQty: shortage,
+        dishes: [...item.dishes].sort((a, b) => a.localeCompare(b, "zh-CN"))
+      };
+    })
+    .sort((a, b) => b.shortageQty - a.shortageQty || b.requiredQty - a.requiredQty || a.name.localeCompare(b.name, "zh-CN"));
+
+  return {
+    rows,
+    missingRecipes: [...missingRecipes].sort((a, b) => a.localeCompare(b, "zh-CN"))
+  };
+}
+
+function buildOrderIngredientSummary(order) {
+  const menuById = new Map(state.menu.map((item) => [item.id, item]));
+  const requiredMap = new Map();
+
+  order.items.forEach((orderedItem) => {
+    const menuItem = menuById.get(orderedItem.menuId) || state.menu.find((item) => item.name === orderedItem.name);
+    const ingredients = Array.isArray(menuItem?.ingredients) ? menuItem.ingredients : [];
+
+    ingredients.forEach((ingredient) => {
+      const key = buildIngredientKey(ingredient.name, ingredient.unit);
+      const existing = requiredMap.get(key) || { name: ingredient.name, unit: ingredient.unit, requiredQty: 0 };
+      existing.requiredQty += ingredient.qty * orderedItem.qty;
+      requiredMap.set(key, existing);
+    });
+  });
+
+  return [...requiredMap.values()].map((item) => {
+    const availableQty = state.fridge
+      .filter((stock) => buildIngredientKey(stock.name, stock.unit) === buildIngredientKey(item.name, item.unit))
+      .reduce((sum, stock) => sum + stock.qty, 0);
+    return {
+      ...item,
+      availableQty,
+      shortageQty: Math.max(item.requiredQty - availableQty, 0)
+    };
+  });
+}
+
+function consumeFridgeIngredients(requirements) {
+  requirements.forEach((item) => {
+    let remaining = item.requiredQty;
+    const candidates = state.fridge
+      .filter((stock) => buildIngredientKey(stock.name, stock.unit) === buildIngredientKey(item.name, item.unit))
+      .sort((a, b) => b.qty - a.qty);
+
+    candidates.forEach((stock) => {
+      if (remaining <= 0) return;
+      const used = Math.min(stock.qty, remaining);
+      stock.qty = Math.max(0, Number((stock.qty - used).toFixed(3)));
+      remaining -= used;
+    });
+  });
+
+  state.fridge = state.fridge.filter((item) => item.qty > 0);
+}
+
+async function procureShortage(name, unit, qty) {
+  const amount = Number(qty);
+  if (!Number.isFinite(amount) || amount <= 0) {
+    return;
+  }
+
+  const target = state.fridge.find((item) => buildIngredientKey(item.name, item.unit) === buildIngredientKey(name, unit));
+  if (target) {
+    target.qty += amount;
+    target.note = target.note || "采购补货";
+  } else {
+    state.fridge.push({
+      id: `f${Date.now()}`,
+      name,
+      unit,
+      qty: amount,
+      note: "采购补货"
+    });
+  }
+
+  await persistData();
+  renderAdminProcurement();
+  renderFridgeList();
+  if (state.activeTab === "chef") {
+    renderChef();
+  }
+}
+
+function renderSummaryList(container, rows, renderer, emptyText) {
+  if (!container) return;
+  if (!rows.length) {
+    container.innerHTML = `<div class="empty">${escapeHtml(emptyText)}</div>`;
+    return;
+  }
+  container.innerHTML = rows.map(renderer).join("");
+}
+
+function renderMissingRecipes(container, names) {
+  if (!container) return;
+  if (!names.length) {
+    container.innerHTML = "";
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="notice-card">
+      以下菜品还没有配置备料组成，系统暂时无法准确算出采购量：${names.map((name) => escapeHtml(name)).join("、")}
+    </div>
+  `;
+}
+
+function ingredientLinesToText(ingredients) {
+  return ingredients.map((ingredient) => `${ingredient.name} ${trimNumber(ingredient.qty)} ${ingredient.unit}`).join("\n");
+}
+
+function parseIngredientsInput(rawText) {
+  const lines = String(rawText || "")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  if (!lines.length) {
+    return { ok: false, message: "请至少填写一条备料组成" };
+  }
+
+  const ingredients = [];
+  for (const line of lines) {
+    const match = line.match(/^(.+?)\s+(\d+(?:\.\d+)?)\s*([^\d\s].*)?$/);
+    if (!match) {
+      return { ok: false, message: `这行无法识别：${line}。请按“食材 数量 单位”填写` };
+    }
+
+    const ingredient = normalizeIngredient({
+      name: match[1].trim(),
+      qty: Number(match[2]),
+      unit: (match[3] || "份").trim()
+    });
+
+    if (!ingredient) {
+      return { ok: false, message: `这行填写不完整：${line}` };
+    }
+
+    ingredients.push(ingredient);
+  }
+
+  return { ok: true, ingredients };
 }
 
 function tickClock() {
@@ -488,6 +989,7 @@ function renderActiveTab() {
     renderFamily();
     return;
   }
+
   if (state.activeTab === "chef") {
     if (!state.auth.chefLoggedIn) {
       renderAuthGate("chef");
@@ -570,9 +1072,7 @@ function renderFamily() {
 
   const categoryFilter = panel.querySelector("#family-category-filter");
   const categories = ["全部", ...new Set(getAvailableMenu().map((item) => item.category))];
-  categoryFilter.innerHTML = categories
-    .map((cat) => `<option value="${escapeAttr(cat)}">${escapeHtml(cat)}</option>`)
-    .join("");
+  categoryFilter.innerHTML = categories.map((cat) => `<option value="${escapeAttr(cat)}">${escapeHtml(cat)}</option>`).join("");
 
   categoryFilter.addEventListener("change", () => {
     renderFamilyMenuList(categoryFilter.value);
@@ -734,7 +1234,7 @@ async function submitOrder() {
   renderCart();
 
   document.getElementById("order-note").value = "";
-  alert("订单已提交，厨师已收到");
+  alert("订单已提交，系统已更新备料清单");
 }
 
 function renderChef() {
@@ -744,20 +1244,73 @@ function renderChef() {
   panel.querySelector("#refresh-chef").addEventListener("click", renderChef);
   panel.querySelector("#logout-chef").addEventListener("click", () => logoutRole("chef"));
 
+  const activeOrders = getActiveOrders();
+  const dishDemand = buildDishDemand();
+  const prepSummary = buildPrepSummary();
   const stats = panel.querySelector("#chef-stats");
-  const pending = state.orders.filter((o) => o.status === "pending").length;
-  const cooking = state.orders.filter((o) => o.status === "cooking").length;
-  const done = state.orders.filter((o) => o.status === "done").length;
+  const dishes = dishDemand.reduce((sum, item) => sum + item.qty, 0);
+  const shortages = prepSummary.rows.filter((row) => row.shortageQty > 0).length;
+  const processed = state.orders.filter((order) => order.status === "done").length;
 
   stats.innerHTML = `
-    <span class="stat-chip">待接单：${pending}</span>
-    <span class="stat-chip">制作中：${cooking}</span>
-    <span class="stat-chip">已完成：${done}</span>
+    <span class="stat-chip">待处理订单：${activeOrders.length}</span>
+    <span class="stat-chip">待备菜单份数：${dishes}</span>
+    <span class="stat-chip">需采购食材：${shortages}</span>
+    <span class="stat-chip">已处理订单：${processed}</span>
   `;
+
+  renderSummaryList(
+    panel.querySelector("#chef-dish-summary"),
+    dishDemand,
+    (item) => `
+      <div class="item-row summary-row">
+        <div class="summary-main">
+          <strong>${escapeHtml(item.name)}</strong>
+          <span class="item-meta">来自未处理订单</span>
+        </div>
+        <div class="summary-side">${item.qty} 份</div>
+      </div>
+    `,
+    "当前没有待备料菜品"
+  );
+
+  renderSummaryList(
+    panel.querySelector("#chef-fridge-summary"),
+    [...state.fridge].sort((a, b) => a.name.localeCompare(b.name, "zh-CN")),
+    (item) => `
+      <div class="item-row summary-row">
+        <div class="summary-main">
+          <strong>${escapeHtml(item.name)}</strong>
+          <span class="item-meta">${escapeHtml(item.note || "未填写备注")}</span>
+        </div>
+        <div class="summary-side">${formatQty(item.qty, item.unit)}</div>
+      </div>
+    `,
+    "冰箱库存还是空的，请先去管理员页录入"
+  );
+
+  renderMissingRecipes(panel.querySelector("#chef-missing-recipes"), prepSummary.missingRecipes);
+
+  renderSummaryList(
+    panel.querySelector("#chef-prep-list"),
+    prepSummary.rows,
+    (item) => `
+      <div class="item-row">
+        <div class="item-head">
+          <strong>${escapeHtml(item.name)}</strong>
+          <span class="status-badge ${item.shortageQty > 0 ? "status-shortage" : "status-ready"}">
+            ${item.shortageQty > 0 ? `还差 ${formatQty(item.shortageQty, item.unit)}` : "库存足够"}
+          </span>
+        </div>
+        <div class="item-meta">需备：${formatQty(item.requiredQty, item.unit)} ｜ 冰箱：${formatQty(item.stockQty, item.unit)}</div>
+        <div class="item-meta">涉及菜品：${item.dishes.map((dish) => escapeHtml(dish)).join("、")}</div>
+      </div>
+    `,
+    "当前没有待备料订单"
+  );
 
   const list = panel.querySelector("#chef-order-list");
   const sorted = [...state.orders].sort(byStatus);
-
   if (!sorted.length) {
     list.innerHTML = '<div class="empty">暂无订单</div>';
     return;
@@ -775,11 +1328,9 @@ function renderChef() {
           下单人：${escapeHtml(order.user)} ｜ 位置：${escapeHtml(order.table)}<br />
           时间：${new Date(order.createdAt).toLocaleString("zh-CN", { hour12: false })} ｜ 合计：${yuan(order.total)}
         </div>
-        <div class="order-meta">菜品：${order.items.map((i) => `${escapeHtml(i.name)}x${i.qty}`).join("、")}</div>
+        <div class="order-meta">菜品：${order.items.map((item) => `${escapeHtml(item.name)}x${item.qty}`).join("、")}</div>
         <div class="order-meta">备注：${escapeHtml(order.note || "无")}</div>
-        <div class="order-actions">
-          ${renderChefActions(order)}
-        </div>
+        <div class="order-actions">${renderChefActions(order)}</div>
       </div>
       `
     )
@@ -787,31 +1338,50 @@ function renderChef() {
 
   list.querySelectorAll("[data-order-action]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const orderId = btn.dataset.orderId;
-      const nextStatus = btn.dataset.orderAction;
-      await updateOrderStatus(orderId, nextStatus);
+      await updateOrderStatus(btn.dataset.orderId, btn.dataset.orderAction);
     });
   });
 }
 
 function renderChefActions(order) {
   if (order.status === "pending") {
-    return `<button class="btn success" data-order-id="${escapeAttr(order.id)}" data-order-action="cooking">开始制作</button>`;
+    return `
+      <button class="btn success" data-order-id="${escapeAttr(order.id)}" data-order-action="done-consume">处理并扣减库存</button>
+      <button class="btn ghost" data-order-id="${escapeAttr(order.id)}" data-order-action="done">仅标记已处理</button>
+    `;
   }
-  if (order.status === "cooking") {
-    return `<button class="btn primary" data-order-id="${escapeAttr(order.id)}" data-order-action="done">标记完成</button>`;
-  }
-  return `<button class="btn ghost" data-order-id="${escapeAttr(order.id)}" data-order-action="pending">重开订单</button>`;
+  return `<button class="btn ghost" data-order-id="${escapeAttr(order.id)}" data-order-action="pending">重新纳入备料</button>`;
 }
 
 function statusText(status) {
-  const map = { pending: "待接单", cooking: "制作中", done: "已完成" };
+  const map = { pending: "待备料", done: "已处理" };
   return map[status] || status;
 }
 
 async function updateOrderStatus(orderId, nextStatus) {
   const target = state.orders.find((order) => order.id === orderId);
   if (!target) return;
+
+  if (nextStatus === "done-consume") {
+    const requirements = buildOrderIngredientSummary(target);
+    const shortages = requirements.filter((item) => item.shortageQty > 0);
+
+    if (shortages.length) {
+      alert(
+        `库存不足，无法自动扣减。请先采购：${shortages
+          .map((item) => `${item.name}${formatQty(item.shortageQty, item.unit)}`)
+          .join("、")}`
+      );
+      return;
+    }
+
+    consumeFridgeIngredients(requirements);
+    target.status = "done";
+    await persistData();
+    renderChef();
+    return;
+  }
+
   target.status = nextStatus;
   await persistData();
   renderChef();
@@ -821,15 +1391,15 @@ function renderAdmin() {
   const panel = document.getElementById("admin");
   panel.innerHTML = document.getElementById("admin-template").innerHTML;
 
-  const form = panel.querySelector("#menu-form");
-  const resetBtn = panel.querySelector("#menu-reset");
-  const logoutBtn = panel.querySelector("#logout-admin");
-
-  form.addEventListener("submit", onSaveMenu);
-  resetBtn.addEventListener("click", () => fillMenuForm(null));
-  logoutBtn.addEventListener("click", () => logoutRole("admin"));
+  panel.querySelector("#menu-form").addEventListener("submit", onSaveMenu);
+  panel.querySelector("#menu-reset").addEventListener("click", () => fillMenuForm(null));
+  panel.querySelector("#logout-admin").addEventListener("click", () => logoutRole("admin"));
+  panel.querySelector("#fridge-form").addEventListener("submit", onSaveFridge);
+  panel.querySelector("#fridge-reset").addEventListener("click", () => fillFridgeForm(null));
 
   renderAdminMenuList();
+  renderFridgeList();
+  renderAdminProcurement();
 }
 
 function renderAdminMenuList() {
@@ -850,6 +1420,7 @@ function renderAdminMenuList() {
           <span>${yuan(item.price)}</span>
         </div>
         <div class="item-meta">${escapeHtml(item.category)} · ${escapeHtml(item.desc || "无简介")}</div>
+        <div class="item-meta">备料：${escapeHtml(item.ingredients.length ? ingredientLinesToText(item.ingredients).replace(/\n/g, "、") : "未配置")}</div>
         <div class="item-meta">状态：${item.available ? "上架" : "下架"}</div>
         <div class="item-actions">
           <button class="btn ghost" data-edit-id="${escapeAttr(item.id)}">编辑</button>
@@ -880,14 +1451,14 @@ function renderAdminMenuList() {
 }
 
 function fillMenuForm(item) {
-  const title = document.getElementById("admin-form-title");
+  document.getElementById("admin-form-title").textContent = item ? "编辑菜单" : "新增菜单";
   document.getElementById("menu-id").value = item?.id || "";
   document.getElementById("menu-name").value = item?.name || "";
   document.getElementById("menu-category").value = item?.category || "";
   document.getElementById("menu-price").value = item?.price || "";
   document.getElementById("menu-available").value = String(item?.available ?? true);
   document.getElementById("menu-desc").value = item?.desc || "";
-  title.textContent = item ? "编辑菜单" : "新增菜单";
+  document.getElementById("menu-ingredients").value = item ? ingredientLinesToText(item.ingredients || []) : "";
 }
 
 async function onSaveMenu(event) {
@@ -899,9 +1470,15 @@ async function onSaveMenu(event) {
   const price = Number(document.getElementById("menu-price").value);
   const available = document.getElementById("menu-available").value === "true";
   const desc = document.getElementById("menu-desc").value.trim();
+  const parsedIngredients = parseIngredientsInput(document.getElementById("menu-ingredients").value);
 
   if (!name || !category || !price || price <= 0) {
     alert("请完整填写菜单信息");
+    return;
+  }
+
+  if (!parsedIngredients.ok) {
+    alert(parsedIngredients.message);
     return;
   }
 
@@ -913,6 +1490,7 @@ async function onSaveMenu(event) {
     target.price = price;
     target.available = available;
     target.desc = desc;
+    target.ingredients = parsedIngredients.ingredients;
   } else {
     state.menu.push({
       id: `m${Date.now()}`,
@@ -920,14 +1498,15 @@ async function onSaveMenu(event) {
       category,
       price,
       available,
-      desc
+      desc,
+      ingredients: parsedIngredients.ingredients
     });
   }
 
   await persistData();
   fillMenuForm(null);
   renderAdminMenuList();
-
+  renderAdminProcurement();
   if (state.activeTab === "family") {
     renderFamily();
   }
@@ -948,9 +1527,8 @@ async function deleteMenu(id) {
   const hasPendingOrder = state.orders.some(
     (order) => order.status !== "done" && order.items.some((item) => item.menuId === id)
   );
-
   if (hasPendingOrder) {
-    alert("该菜品仍在未完成订单中，暂时不能删除");
+    alert("该菜品仍在未处理订单中，暂时不能删除");
     return;
   }
 
@@ -961,6 +1539,137 @@ async function deleteMenu(id) {
   state.menu = state.menu.filter((item) => item.id !== id);
   await persistData();
   renderAdminMenuList();
+  renderAdminProcurement();
+}
+
+function fillFridgeForm(item) {
+  document.getElementById("fridge-form-title").textContent = item ? "编辑冰箱库存" : "新增冰箱库存";
+  document.getElementById("fridge-id").value = item?.id || "";
+  document.getElementById("fridge-name").value = item?.name || "";
+  document.getElementById("fridge-unit").value = item?.unit || "";
+  document.getElementById("fridge-qty").value = item?.qty ?? "";
+  document.getElementById("fridge-note").value = item?.note || "";
+}
+
+function renderFridgeList() {
+  const list = document.getElementById("fridge-list");
+  if (!list) return;
+
+  const sorted = [...state.fridge].sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
+  renderSummaryList(
+    list,
+    sorted,
+    (item) => `
+      <div class="item-row">
+        <div class="item-head">
+          <strong>${escapeHtml(item.name)}</strong>
+          <span>${formatQty(item.qty, item.unit)}</span>
+        </div>
+        <div class="item-meta">${escapeHtml(item.note || "未填写备注")}</div>
+        <div class="item-actions">
+          <button class="btn ghost" data-fridge-edit-id="${escapeAttr(item.id)}">编辑</button>
+          <button class="btn danger" data-fridge-delete-id="${escapeAttr(item.id)}">删除</button>
+        </div>
+      </div>
+    `,
+    "冰箱库存还是空的"
+  );
+
+  list.querySelectorAll("[data-fridge-edit-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = state.fridge.find((item) => item.id === btn.dataset.fridgeEditId);
+      fillFridgeForm(target || null);
+    });
+  });
+
+  list.querySelectorAll("[data-fridge-delete-id]").forEach((btn) => {
+    btn.addEventListener("click", async () => deleteFridgeItem(btn.dataset.fridgeDeleteId));
+  });
+}
+
+async function onSaveFridge(event) {
+  event.preventDefault();
+
+  const id = document.getElementById("fridge-id").value;
+  const name = document.getElementById("fridge-name").value.trim();
+  const unit = document.getElementById("fridge-unit").value.trim();
+  const qty = Number(document.getElementById("fridge-qty").value);
+  const note = document.getElementById("fridge-note").value.trim();
+
+  if (!name || !unit || !Number.isFinite(qty) || qty < 0) {
+    alert("请完整填写冰箱库存信息");
+    return;
+  }
+
+  if (id) {
+    const target = state.fridge.find((item) => item.id === id);
+    if (!target) return;
+    target.name = name;
+    target.unit = unit;
+    target.qty = qty;
+    target.note = note;
+  } else {
+    state.fridge.push({ id: `f${Date.now()}`, name, unit, qty, note });
+  }
+
+  await persistData();
+  fillFridgeForm(null);
+  renderFridgeList();
+  renderAdminProcurement();
+  if (state.activeTab === "chef") {
+    renderChef();
+  }
+}
+
+async function deleteFridgeItem(id) {
+  const target = state.fridge.find((item) => item.id === id);
+  if (!target) return;
+
+  if (!confirm(`确认删除库存“${target.name}”吗？`)) {
+    return;
+  }
+
+  state.fridge = state.fridge.filter((item) => item.id !== id);
+  await persistData();
+  renderFridgeList();
+  renderAdminProcurement();
+  if (state.activeTab === "chef") {
+    renderChef();
+  }
+}
+
+function renderAdminProcurement() {
+  const prepSummary = buildPrepSummary();
+  renderMissingRecipes(document.getElementById("admin-missing-recipes"), prepSummary.missingRecipes);
+  renderSummaryList(
+    document.getElementById("admin-procurement-list"),
+    prepSummary.rows,
+    (item) => `
+      <div class="item-row">
+        <div class="item-head">
+          <strong>${escapeHtml(item.name)}</strong>
+          <span class="status-badge ${item.shortageQty > 0 ? "status-shortage" : "status-ready"}">
+            ${item.shortageQty > 0 ? `建议补货 ${formatQty(item.shortageQty, item.unit)}` : "无需补货"}
+          </span>
+        </div>
+        <div class="item-meta">订单需求：${formatQty(item.requiredQty, item.unit)} ｜ 冰箱现有：${formatQty(item.stockQty, item.unit)}</div>
+        <div class="item-meta">涉及菜品：${item.dishes.map((dish) => escapeHtml(dish)).join("、")}</div>
+        ${
+          item.shortageQty > 0
+            ? `<div class="item-actions"><button class="btn primary" data-procure-name="${escapeAttr(item.name)}" data-procure-unit="${escapeAttr(item.unit)}" data-procure-qty="${item.shortageQty}">已采购入库（${formatQty(item.shortageQty, item.unit)}）</button></div>`
+            : ""
+        }
+      </div>
+    `,
+    "当前没有待采购食材"
+  );
+
+  const container = document.getElementById("admin-procurement-list");
+  container?.querySelectorAll("[data-procure-name]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await procureShortage(btn.dataset.procureName, btn.dataset.procureUnit, btn.dataset.procureQty);
+    });
+  });
 }
 
 async function initCloud() {
@@ -1008,10 +1717,13 @@ async function initCloud() {
 
       const cloudData = snapshot.data() || {};
       if (Array.isArray(cloudData.menu)) {
-        state.menu = cloudData.menu;
+        state.menu = normalizeMenu(cloudData.menu);
       }
       if (Array.isArray(cloudData.orders)) {
-        state.orders = cloudData.orders;
+        state.orders = normalizeOrders(cloudData.orders);
+      }
+      if (Array.isArray(cloudData.fridge)) {
+        state.fridge = normalizeFridge(cloudData.fridge);
       }
 
       saveLocal();
@@ -1034,6 +1746,10 @@ async function initCloud() {
 }
 
 async function init() {
+  if (mergeCommonMenuTemplates(state.menu)) {
+    await persistData();
+  }
+
   bindTabs();
   bindSyncStatusAction();
   tickClock();

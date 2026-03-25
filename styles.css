@@ -155,8 +155,9 @@ main {
   grid-template-columns: 1.2fr 1fr;
 }
 
-.admin-layout {
-  grid-template-columns: 0.9fr 1.1fr;
+.admin-layout,
+.chef-layout {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .card {
@@ -168,12 +169,24 @@ main {
   backdrop-filter: blur(2px);
 }
 
+.soft-card {
+  background: rgba(255, 253, 248, 0.96);
+}
+
+.wide-card {
+  grid-column: 1 / -1;
+}
+
 .card-head {
   display: flex;
   justify-content: space-between;
   align-items: end;
   gap: 12px;
   margin-bottom: 14px;
+}
+
+.compact-head {
+  align-items: center;
 }
 
 .card-head label {
@@ -185,7 +198,8 @@ main {
 
 .menu-list,
 .cart-list,
-.order-list {
+.order-list,
+.notice-list {
   display: grid;
   gap: 10px;
 }
@@ -199,11 +213,27 @@ main {
 }
 
 .item-head,
-.order-head {
+.order-head,
+.summary-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+}
+
+.summary-row {
+  align-items: start;
+}
+
+.summary-main {
+  display: grid;
+  gap: 4px;
+}
+
+.summary-side {
+  color: var(--subtext);
+  font-size: 0.92rem;
+  text-align: right;
 }
 
 .item-meta,
@@ -231,12 +261,13 @@ main {
   background: #b46300;
 }
 
-.status-cooking {
+.status-done,
+.status-ready {
   background: #1f7a5b;
 }
 
-.status-done {
-  background: #444;
+.status-shortage {
+  background: #c0342a;
 }
 
 .field-row {
@@ -253,18 +284,25 @@ label {
 }
 
 input,
+textarea,
 select,
 button {
   font: inherit;
 }
 
 input,
+textarea,
 select {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px;
   background: #fffdf8;
   color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
 }
 
 button {
@@ -325,6 +363,18 @@ button {
   margin-top: 12px;
 }
 
+.section-gap {
+  margin-top: 16px;
+}
+
+.notice-card {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fff2d9;
+  color: #8a4b29;
+  border: 1px solid #f2d4a1;
+}
+
 .auth-card {
   max-width: 560px;
   margin: 8px auto;
@@ -366,7 +416,8 @@ button {
 
 @media (max-width: 1024px) {
   .family-layout,
-  .admin-layout {
+  .admin-layout,
+  .chef-layout {
     grid-template-columns: 1fr;
   }
 }
@@ -392,5 +443,9 @@ button {
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .header-tools {
+    justify-items: start;
   }
 }
