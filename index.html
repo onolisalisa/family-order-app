@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>家用点菜系统</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <header class="app-header">
+      <div>
+        <h1>家用点菜系统</h1>
+        <p>家人下单 · 厨师接单 · 管理员管菜谱</p>
+      </div>
+      <div class="header-tools">
+        <div class="sync-status" id="sync-status">数据模式：初始化中...</div>
+        <div class="clock" id="clock"></div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="角色切换">
+      <button class="tab-btn active" data-tab="family">家人点菜</button>
+      <button class="tab-btn" data-tab="chef">厨师收单</button>
+      <button class="tab-btn" data-tab="admin">管理员</button>
+    </nav>
+
+    <main>
+      <section id="family" class="tab-panel active"></section>
+      <section id="chef" class="tab-panel"></section>
+      <section id="admin" class="tab-panel"></section>
+    </main>
+
+    <template id="family-template">
+      <div class="panel-grid family-layout">
+        <article class="card menu-card">
+          <div class="card-head">
+            <h2>今日菜单</h2>
+            <label>
+              分类
+              <select id="family-category-filter"></select>
+            </label>
+          </div>
+          <div id="family-menu-list" class="menu-list"></div>
+        </article>
+
+        <article class="card cart-card">
+          <h2>我的订单</h2>
+          <div class="field-row">
+            <label>
+              下单人
+              <input id="order-user" type="text" placeholder="例如：爸爸" maxlength="20" />
+            </label>
+            <label>
+              餐桌/位置
+              <input id="order-table" type="text" placeholder="例如：餐桌1" maxlength="20" />
+            </label>
+          </div>
+          <label>
+            备注
+            <input id="order-note" type="text" placeholder="例如：少盐、不要香菜" maxlength="60" />
+          </label>
+          <div id="cart-list" class="cart-list"></div>
+          <div class="cart-footer">
+            <p>合计：<strong id="cart-total">¥0</strong></p>
+            <button id="submit-order" class="btn primary">提交订单</button>
+          </div>
+        </article>
+      </div>
+    </template>
+
+    <template id="chef-template">
+      <article class="card">
+        <div class="card-head">
+          <h2>厨师订单看板</h2>
+          <div class="item-actions">
+            <button id="refresh-chef" class="btn ghost">刷新</button>
+            <button id="logout-chef" class="btn danger">退出登录</button>
+          </div>
+        </div>
+        <div class="chef-stats" id="chef-stats"></div>
+        <div id="chef-order-list" class="order-list"></div>
+      </article>
+    </template>
+
+    <template id="admin-template">
+      <div class="panel-grid admin-layout">
+        <article class="card">
+          <div class="card-head">
+            <h2 id="admin-form-title">新增菜单</h2>
+            <button id="logout-admin" class="btn danger">退出登录</button>
+          </div>
+          <form id="menu-form">
+            <input type="hidden" id="menu-id" />
+            <label>
+              菜名
+              <input id="menu-name" type="text" required maxlength="30" />
+            </label>
+            <label>
+              分类
+              <input id="menu-category" type="text" required maxlength="20" placeholder="例如：热菜、凉菜、饮品" />
+            </label>
+            <div class="field-row">
+              <label>
+                价格（元）
+                <input id="menu-price" type="number" required min="1" max="999" />
+              </label>
+              <label>
+                是否上架
+                <select id="menu-available">
+                  <option value="true">上架</option>
+                  <option value="false">下架</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              简介
+              <input id="menu-desc" type="text" maxlength="60" placeholder="例如：微辣、家常口味" />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">保存</button>
+              <button type="button" id="menu-reset" class="btn ghost">重置</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2>菜单管理</h2>
+          <div id="admin-menu-list" class="menu-list"></div>
+        </article>
+      </div>
+    </template>
+
+    <script type="module" src="./app-cloud.js"></script>
+  </body>
+</html>
