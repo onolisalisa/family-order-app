@@ -268,11 +268,30 @@ function normalizeMenuItem(item, index) {
   return normalized;
 }
 
+function isPlaceholderText(value) {
+  const text = String(value || "").trim();
+  if (!text) return true;
+  if (text.replace(/\?/g, "").trim() === "") return true;
+  return false;
+}
+
+function isValidMenuItem(item) {
+  if (!item || typeof item !== "object") return false;
+  if (isPlaceholderText(item.name)) return false;
+  if (isPlaceholderText(item.category)) return false;
+  return true;
+}
+
 function normalizeMenu(menu) {
   if (!Array.isArray(menu)) {
     return defaultMenu.map((item, index) => normalizeMenuItem(item, index));
   }
-  return menu.map((item, index) => normalizeMenuItem(item, index));
+
+  const normalized = menu.map((item, index) => normalizeMenuItem(item, index)).filter((item) => isValidMenuItem(item));
+  if (!normalized.length) {
+    return defaultMenu.map((item, index) => normalizeMenuItem(item, index));
+  }
+  return normalized;
 }
 
 function mergeCommonMenuTemplates(menu) {
@@ -311,7 +330,7 @@ function normalizeOrder(order, index) {
             subtotal: Math.max(0, Number(item?.subtotal) || price * qty)
           };
         })
-        .filter((item) => item.name)
+        .filter((item) => item.name && !isPlaceholderText(item.name))
     : [];
 
   return {
@@ -330,7 +349,7 @@ function normalizeOrders(orders) {
   if (!Array.isArray(orders)) {
     return [];
   }
-  return orders.map((order, index) => normalizeOrder(order, index));
+  return orders.map((order, index) => normalizeOrder(order, index)).filter((order) => order.items.length > 0);
 }
 
 function normalizeFridgeItem(item, index) {
@@ -351,7 +370,9 @@ function normalizeFridge(fridge) {
   if (!Array.isArray(fridge)) {
     return defaultFridge.map((item, index) => normalizeFridgeItem(item, index));
   }
-  return fridge.map((item, index) => normalizeFridgeItem(item, index)).filter((item) => item.name);
+  return fridge
+    .map((item, index) => normalizeFridgeItem(item, index))
+    .filter((item) => item.name && !isPlaceholderText(item.name) && !isPlaceholderText(item.unit));
 }
 
 function saveLocal() {
@@ -539,8 +560,18 @@ async function detectPublicApi(config) {
   }
 
   try {
-    const response = await fetch(`${base}/api/health`, { cache: "no-store" });
-    return response.ok;
+    const healthResponse = await fetch(`${base}/api/health`, { cache: "no-store" });
+    if (!healthResponse.ok) {
+      return false;
+    }
+
+    const apiResponse = await fetch(`${base}/api`, { cache: "no-store" });
+    if (!apiResponse.ok) {
+      return false;
+    }
+
+    const payload = await apiResponse.json();
+    return payload?.service === "family-order-public-api";
   } catch {
     return false;
   }
@@ -570,6 +601,7 @@ async function pullPublicApiState() {
     }
 
     state.menu = normalizeMenu(data.menu);
+    mergeCommonMenuTemplates(state.menu);
     state.orders = normalizeOrders(data.orders);
     state.fridge = normalizeFridge(data.fridge || []);
     state.publicApi.updatedAt = typeof data.updatedAt === "number" ? data.updatedAt : Date.now();
@@ -662,6 +694,7 @@ async function pullLanState() {
     }
 
     state.menu = normalizeMenu(data.menu);
+    mergeCommonMenuTemplates(state.menu);
     state.orders = normalizeOrders(data.orders);
     state.fridge = normalizeFridge(data.fridge || []);
     state.lan.updatedAt = typeof data.updatedAt === "number" ? data.updatedAt : Date.now();
@@ -1719,6 +1752,7 @@ async function initCloud() {
       const cloudData = snapshot.data() || {};
       if (Array.isArray(cloudData.menu)) {
         state.menu = normalizeMenu(cloudData.menu);
+        mergeCommonMenuTemplates(state.menu);
       }
       if (Array.isArray(cloudData.orders)) {
         state.orders = normalizeOrders(cloudData.orders);
