@@ -1,0 +1,141 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>质量事故库</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <header class="topbar">
+      <div>
+        <h1>质量事故库</h1>
+        <p>集中沉淀事故，支持多人实时协作更新</p>
+      </div>
+      <div class="status-box">
+        <div id="sync-status" class="pill">连接中...</div>
+        <div id="last-sync" class="meta">最后同步：--</div>
+        <div class="admin-tools">
+          <span id="admin-state" class="meta">管理员：未登录</span>
+          <button id="admin-login-btn" class="btn ghost small">管理员登录</button>
+          <button id="admin-logout-btn" class="btn ghost small hidden">退出管理员</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card stats-card" id="stats"></section>
+
+      <section class="card wide" id="insights"></section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>筛选与检索</h2>
+          <button id="refresh-btn" class="btn ghost">立即刷新</button>
+        </div>
+        <div class="filters">
+          <label>
+            关键词
+            <input id="search-input" type="text" placeholder="标题 / 系统 / 摘要 / 标签" />
+          </label>
+          <label>
+            严重级别
+            <select id="severity-filter">
+              <option value="all">全部</option>
+              <option value="P0">P0</option>
+              <option value="P1">P1</option>
+              <option value="P2">P2</option>
+              <option value="P3">P3</option>
+            </select>
+          </label>
+          <label>
+            处理状态
+            <select id="status-filter">
+              <option value="all">全部</option>
+              <option value="open">处理中</option>
+              <option value="mitigated">已缓解</option>
+              <option value="closed">已关闭</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card admin-only hidden">
+        <div class="section-head">
+          <h2 id="form-title">新增事故</h2>
+          <button id="cancel-edit-btn" class="btn ghost hidden">取消编辑</button>
+        </div>
+        <form id="incident-form" class="form-grid">
+          <input id="incident-id" type="hidden" />
+          <label>
+            标题
+            <input id="title-input" type="text" required maxlength="100" />
+          </label>
+          <label>
+            系统
+            <input id="system-input" type="text" required maxlength="50" />
+          </label>
+          <label>
+            严重级别
+            <select id="severity-input">
+              <option value="P0">P0</option>
+              <option value="P1" selected>P1</option>
+              <option value="P2">P2</option>
+              <option value="P3">P3</option>
+            </select>
+          </label>
+          <label>
+            状态
+            <select id="status-input">
+              <option value="open" selected>处理中</option>
+              <option value="mitigated">已缓解</option>
+              <option value="closed">已关闭</option>
+            </select>
+          </label>
+          <label>
+            负责人
+            <input id="owner-input" type="text" maxlength="30" placeholder="例如：平台运维" />
+          </label>
+          <label>
+            发生时间
+            <input id="occurred-at-input" type="text" maxlength="30" placeholder="例如：2026-04-02 10:30" />
+          </label>
+          <label>
+            持续时长（分钟）
+            <input id="duration-input" type="number" min="0" step="1" value="0" />
+          </label>
+          <label>
+            标签（英文逗号分隔）
+            <input id="tags-input" type="text" maxlength="120" placeholder="例如：支付,数据库,慢SQL" />
+          </label>
+          <label class="full-width">
+            摘要
+            <textarea id="summary-input" rows="4" maxlength="500" required></textarea>
+          </label>
+          <div class="form-actions full-width">
+            <button type="submit" class="btn primary">保存</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card wide">
+        <div class="section-head">
+          <h2>事故列表</h2>
+          <div class="meta" id="result-count">0 条</div>
+        </div>
+        <div id="incident-list" class="incident-list"></div>
+      </section>
+    </main>
+
+    <script src="./app-cloud.js"></script>
+  </body>
+</html>

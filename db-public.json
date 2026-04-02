@@ -1,0 +1,180 @@
+{
+  "menu": [
+    {
+      "id": "m1774406006680",
+      "name": "酿豆腐",
+      "category": "热菜",
+      "price": 1,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": "m1774406026470",
+      "name": "豆豉蒸鳝鱼",
+      "category": "热菜",
+      "price": 1,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": "m1774406060554",
+      "name": "芥末虾",
+      "category": "热菜",
+      "price": 1,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": "m1774406071979",
+      "name": "清蒸鱼",
+      "category": "热菜",
+      "price": 1,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": "m1774406083729",
+      "name": "肥肠鸡煲",
+      "category": "热菜",
+      "price": 1,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": "m1774406181806",
+      "name": "墨鱼筒骨汤",
+      "category": "汤",
+      "price": 1,
+      "available": true,
+      "desc": ""
+    },
+    {
+      "id": "m1774406223226",
+      "name": "佛手瓜鲍鱼排骨汤",
+      "category": "汤",
+      "price": 1,
+      "available": true,
+      "desc": ""
+    }
+  ],
+  "orders": [
+    {
+      "id": "o1774406431893",
+      "user": "家人",
+      "table": "家里",
+      "note": "",
+      "items": [
+        {
+          "menuId": "m1774406006680",
+          "name": "酿豆腐",
+          "price": 1,
+          "qty": 1,
+          "subtotal": 1
+        },
+        {
+          "menuId": "m1774406026470",
+          "name": "豆豉蒸鳝鱼",
+          "price": 1,
+          "qty": 1,
+          "subtotal": 1
+        },
+        {
+          "menuId": "m1774406071979",
+          "name": "清蒸鱼",
+          "price": 1,
+          "qty": 1,
+          "subtotal": 1
+        },
+        {
+          "menuId": "m1774406083729",
+          "name": "肥肠鸡煲",
+          "price": 1,
+          "qty": 1,
+          "subtotal": 1
+        },
+        {
+          "menuId": "m1774406181806",
+          "name": "墨鱼筒骨汤",
+          "price": 1,
+          "qty": 1,
+          "subtotal": 1
+        }
+      ],
+      "total": 5,
+      "status": "done",
+      "createdAt": 1774406431893
+    },
+    {
+      "id": "o1774406405046",
+      "user": "家人",
+      "table": "家里",
+      "note": "",
+      "items": [
+        {
+          "menuId": "m1774406006680",
+          "name": "酿豆腐",
+          "price": 1,
+          "qty": 1,
+          "subtotal": 1
+        },
+        {
+          "menuId": "m1774406026470",
+          "name": "豆豉蒸鳝鱼",
+          "price": 1,
+          "qty": 1,
+          "subtotal": 1
+        },
+        {
+          "menuId": "m1774406060554",
+          "name": "芥末虾",
+          "price": 1,
+          "qty": 1,
+          "subtotal": 1
+        },
+        {
+          "menuId": "m1774406071979",
+          "name": "清蒸鱼",
+          "price": 1,
+          "qty": 1,
+          "subtotal": 1
+        }
+      ],
+      "total": 4,
+      "status": "cooking",
+      "createdAt": 1774406405046
+    },
+    {
+      "id": "o1774406269842",
+      "user": "我",
+      "table": "家里",
+      "note": "",
+      "items": [
+        {
+          "menuId": "m1774406026470",
+          "name": "豆豉蒸鳝鱼",
+          "price": 1,
+          "qty": 1,
+          "subtotal": 1
+        },
+        {
+          "menuId": "m1774406223226",
+          "name": "佛手瓜鲍鱼排骨汤",
+          "price": 1,
+          "qty": 1,
+          "subtotal": 1
+        }
+      ],
+      "total": 2,
+      "status": "pending",
+      "createdAt": 1774406269842
+    },
+    {
+      "total": 1,
+      "status": "pending",
+      "id": "o1",
+      "items": [],
+      "createdAt": 123
+    }
+  ],
+  "updatedAt": 1774406461266
+}
